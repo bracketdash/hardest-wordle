@@ -1,0 +1,12 @@
+{
+  "name": "hardest-wordle",
+  "private": true,
+  "description": "Wordle against an answer that dodges every guess: each guess gets the colors that leave the most words, so you only win once a single word is left.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "playset": "^1.1.0",
+    "playset-words": "^1.1.0"
+  }
+}
