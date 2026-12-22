@@ -54,8 +54,8 @@
     const problem = HW.problem(typed);
     if (problem) {
       message = problem;
-      shake();
       render();
+      shake(); // after render, which draws the row afresh
       return;
     }
     const r = HW.respond(game.rows, typed);
@@ -115,7 +115,7 @@
     });
     if (playing()) {
       const cells = Array.from({ length: 5 }, (_, i) => tile(typed[i], typed[i] ? "is-filled" : "is-empty", i, false));
-      rows.push(`<div class="row is-typing" aria-label="Your next guess: ${typed.toUpperCase() || "empty"}">${cells.join("")}</div>`);
+      rows.push(`<div class="row is-typing" role="img" aria-label="Your next guess: ${typed.toUpperCase() || "empty"}">${cells.join("")}</div>`);
     }
     // At least six rows, so a new game looks like Wordle; there's no limit, though.
     while (rows.length < 6) rows.push(`<div class="row" aria-hidden="true">${tile("", "is-empty").repeat(5)}</div>`);

@@ -15,7 +15,7 @@ There is no secret word. After each guess, the game looks at every word that sti
 
 It never contradicts itself. Every color it shows is true for every word left, so you can never catch it out, and the same game and guess always get the same colors. It only lets you win once a single word is left and you guess it. When groups tie, it shows the colors that give least away (fewer greens, then fewer yellows), then picks one of those at random, the same one every time for that game.
 
-Opening with CRATE gets five grays and still leaves 246 of Wordle's answers. A player who always guesses a word that fits needs 7 to 9 guesses (7.6 on average); a good one splits the words left into small groups.
+Opening with CRATE gets five grays and still leaves 246 of Wordle's answers. A player who always guesses a word that fits needs 5 to 9 guesses (about 6.4 on average); a good one splits the words left into small groups.
 
 ## Words
 
