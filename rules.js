@@ -15,7 +15,7 @@
 (function (root) {
   "use strict";
 
-  const Words = (root.Playset && root.Playset.words) || require("anna-gram");
+  const Words = root.AnnaGram || require("anna-gram");
   const Codes = (root.Playset && root.Playset.codes) || require("playset/utils").codes;
   const Random = (root.Playset && root.Playset.random) || require("playset/utils").random;
 
