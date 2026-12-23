@@ -194,7 +194,7 @@
     if (e.target.closest && e.target.closest("input, select, textarea, dialog")) return;
     if (/^[a-z]$/i.test(e.key)) { type(e.key.toLowerCase()); e.preventDefault(); }
     else if (e.key === "Backspace") { erase(); e.preventDefault(); }
-    else if (e.key === "Enter" && !(e.target.closest && e.target.closest("button, summary"))) { submit(); e.preventDefault(); }
+    else if (e.key === "Enter" && !(e.target.closest && e.target.closest("button, summary, a"))) { submit(); e.preventDefault(); }
   });
 
   Playset.confirm(els.giveUp, { again: "Tap again to give up", onConfirm: giveUp });
