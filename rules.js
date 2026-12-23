@@ -9,13 +9,13 @@
  * Ties go to the colors that show less (fewer greens, then fewer yellows), then to a
  * random one of them, the same one every time for the same game and guess.
  *
- * Needs, loaded first: Playset's utils plugin (codes and random), its words plugin and
+ * Needs, loaded first: Playset's utils plugin (codes and random), AnnaGram and
  * the packed wordle.js and answers.js lists beside this file (or require them in Node).
  */
 (function (root) {
   "use strict";
 
-  const Words = (root.Playset && root.Playset.words) || require("playset-words");
+  const Words = (root.Playset && root.Playset.words) || require("anna-gram");
   const Codes = (root.Playset && root.Playset.codes) || require("playset/utils").codes;
   const Random = (root.Playset && root.Playset.random) || require("playset/utils").random;
 

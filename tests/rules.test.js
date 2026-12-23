@@ -1,8 +1,8 @@
 // Hardest Wordle checks: no word is ever picked, but every answer must fit some real
 // word, it must always give the colors that leave the most words, and you only win
 // once one word is left and you guess it. Run with: npm test, or node tests/rules.test.js
-require("playset-words");
-require("../wordle.js"); // the packed lists add themselves to the words plugin
+require("anna-gram");
+require("../wordle.js"); // the packed lists add themselves to AnnaGram
 require("../answers.js");
 const HW = require("../rules.js");
 const Codes = require("playset/utils").codes;
