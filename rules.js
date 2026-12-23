@@ -87,9 +87,9 @@
     };
   }
 
-  /** A word that fits every row, to show someone who gives up. */
+  /** A word that fits every row, to show someone who gives up: not a rude one, unless there's no other. */
   function reveal(rows) {
-    const fit = candidates(rows);
+    const all = candidates(rows), polite = all.filter((w) => !Words.isRude?.(w)), fit = polite.length ? polite : all;
     if (!fit.length) return null;
     const rng = Random.seeded(seedFor(rows, "reveal"));
     return fit[Math.floor(rng() * fit.length)];

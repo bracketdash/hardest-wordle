@@ -1,7 +1,7 @@
 // Hardest Wordle checks: no word is ever picked, but every answer must fit some real
 // word, it must always give the colors that leave the most words, and you only win
 // once one word is left and you guess it. Run with: npm test, or node tests/rules.test.js
-require("anna-gram");
+const Words = require("anna-gram");
 require("../wordle.js"); // the packed lists add themselves to AnnaGram
 require("../answers.js");
 const HW = require("../rules.js");
@@ -141,6 +141,8 @@ const everyday = W.answers;
   const won = HW.normalizeGame({ rows: [{ word: "crate", colors: "ggggg" }] });
   check("a save ending in all green is a win", won.over === "won");
   check("giving up needs a word that fits", HW.normalizeGame({ rows: [{ word: "crate", colors: "-----" }], over: "gave-up", secret: "crate" }).over === null);
+  const rude = HW.words().answers.filter((w) => Words.isRude(w)).flatMap((w) => ["villa", "mamma", "crate", "plumb"].map((g) => [{ word: g, colors: HW.colorsOf(g, w) }])).filter((rows) => HW.candidates(rows).length > 1);
+  check("giving up doesn't show a rude word", rude.length > 3 && !rude.some((rows) => Words.isRude(HW.reveal(rows))), rude.length);
   const secret = HW.reveal([{ word: "crate", colors: "-----" }]);
   check("the word shown on giving up fits every row", fitting([{ word: "crate", colors: "-----" }]).includes(secret));
   check("and loads back", HW.normalizeGame({ rows: [{ word: "crate", colors: "-----" }], over: "gave-up", secret }).secret === secret);

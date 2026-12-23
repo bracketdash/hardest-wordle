@@ -6,7 +6,7 @@
     "test": "node --test"
   },
   "devDependencies": {
-    "playset": "^1.1.2",
-    "anna-gram": "^1.0.0"
+    "anna-gram": "^1.2.0",
+    "playset": "^1.1.2"
   }
 }
